@@ -1,0 +1,171 @@
+<!--
+  Tệp: Chuc_Mung_Sinh_Nhat_Co.html
+  Mô tả: 1 trang HTML đơn giản, giao diện đẹp để chúc mừng sinh nhật Cô 24 tuổi.
+  Hướng dẫn: Lưu dưới tên .html và mở bằng trình duyệt. Có nút bật nhạc và thắp nến.
+-->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chúc mừng sinh nhật Cô!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#FFD2A6; --bg2:#FF9CCF; --card:#fff; --accent:#FF7AA2;
+      --glass: rgba(255,255,255,0.12);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Poppins,system-ui,Segoe UI,Arial}
+    body{
+      background: radial-gradient(circle at 10% 10%, rgba(255,255,255,0.25), transparent 10%),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;align-items:center;justify-content:center;padding:30px;
+      overflow:hidden;
+    }
+    .scene{width:100%;max-width:960px;background:linear-gradient(180deg, rgba(255,255,255,0.06), transparent);border-radius:20px;padding:28px;box-shadow:0 8px 40px rgba(0,0,0,0.12);position:relative;backdrop-filter: blur(6px);
+    }
+    h1{font-family:'Dancing Script',cursive;font-size:48px;margin:6px 0 0;text-align:center;color:#3b0b1f;text-shadow:0 2px 8px rgba(255,255,255,0.12)}
+    .sub{ text-align:center;margin-top:6px;color:#4b2330;font-weight:600 }
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.9), #fff);border-radius:16px;padding:18px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center}
+    .left{flex:1;min-width:260px}
+    .right{flex:1;min-width:260px;text-align:center}
+
+    /* Cake */
+    .cake-wrap{display:inline-block}
+    svg{width:320px;height:auto}
+    .flame{transform-origin:50% 100%;animation:flicker 900ms infinite}
+    @keyframes flicker{0%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-2px) scaleY(1.06)}100%{transform:translateY(0) scaleY(1)}}
+
+    /* Buttons */
+    .controls{display:flex;gap:12px;justify-content:center;margin-top:12px}
+    button{background:linear-gradient(180deg,var(--accent),#ff4b90);border:none;color:white;padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,74,140,0.22)}
+    button.secondary{background:transparent;color:var(--accent);border:2px solid rgba(255,255,255,0.18);box-shadow:none}
+
+    /* Balloons */
+    .balloon{position:absolute;opacity:0.95}
+    .b1{left:28px;top:8px;animation:float 6s ease-in-out infinite}
+    .b2{right:34px;top:18px;animation:float 5.2s ease-in-out infinite}
+    .b3{left:8%;bottom:6%;animation:float 6.8s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+
+    /* Confetti */
+    .confetti{pointer-events:none;position:absolute;inset:0}
+    .note{font-size:14px;color:#6a333f;margin-top:8px}
+
+    /* Responsive */
+    @media (max-width:720px){svg{width:260px} h1{font-size:40px}}
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <!-- Balloons -->
+    <svg class="balloon b1" width="140" viewBox="0 0 64 96" xmlns="http://www.w3.org/2000/svg"><defs></defs><g><ellipse cx="32" cy="28" rx="26" ry="28" fill="#FFB3D6"/></g><path d="M32 56v22" stroke="#9f3b5a" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="balloon b2" width="120" viewBox="0 0 64 96" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="30" rx="22" ry="26" fill="#FFD56A"/></svg>
+    <svg class="balloon b3" width="100" viewBox="0 0 64 96" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="28" rx="20" ry="24" fill="#A0E7E5"/></svg>
+
+    <div style="text-align:center;margin-bottom:12px">
+      <h1>Chúc mừng sinh nhật Cô!</h1>
+      <div class="sub">24 tuổi — chúc cô luôn xinh, tràn đầy năng lượng và ngập tràn niềm vui 🎉</div>
+    </div>
+
+    <div class="card">
+      <div class="left">
+        <div class="cake-wrap" aria-hidden="true">
+          <!-- Simple SVG cake with candles -->
+          <svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" role="img">
+            <defs>
+              <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#fff6f7"/>
+                <stop offset="100%" stop-color="#ffe1ea"/>
+              </linearGradient>
+            </defs>
+            <!-- Plate -->
+            <ellipse cx="180" cy="260" rx="140" ry="16" fill="#FFEDEB"/>
+            <!-- Cake body -->
+            <rect x="60" y="150" width="240" height="90" rx="18" fill="#FFD6E0" stroke="#f6b0c6" stroke-width="3"/>
+            <!-- Frosting -->
+            <path d="M60 150c18-24 36-24 54 0 18-24 36-24 54 0 18-24 36-24 54 0v0h-216z" fill="url(#g1)"/>
+            <!-- Decorative icing -->
+            <g opacity="0.98">
+              <circle cx="110" cy="190" r="8" fill="#FF9FB3"/>
+              <circle cx="150" cy="180" r="8" fill="#FFB3D6"/>
+              <circle cx="210" cy="185" r="8" fill="#FFD56A"/>
+              <circle cx="260" cy="195" r="8" fill="#A0E7E5"/>
+            </g>
+            <!-- Candles -->
+            <g id="candles">
+              <rect x="140" y="110" width="8" height="40" rx="2" fill="#ffffff" stroke="#e4b9c6"/>
+              <rect x="160" y="110" width="8" height="40" rx="2" fill="#ffffff" stroke="#e4b9c6"/>
+              <rect x="180" y="110" width="8" height="40" rx="2" fill="#ffffff" stroke="#e4b9c6"/>
+            </g>
+            <!-- Flames (hidden by default - controlled by JS) -->
+            <g id="flames" transform="translate(0,0)">
+              <g class="flame" id="f1" transform="translate(144,106)">
+                <path d="M6 0 C10 8 4 18 6 20 C8 18 2 8 6 0z" fill="#FFD86E"/>
+                <path d="M6 4 C8 8 6 12 6 14 C6 12 4 8 6 4z" fill="#FF6B6B"/>
+              </g>
+              <g class="flame" id="f2" transform="translate(164,106)">
+                <path d="M6 0 C10 8 4 18 6 20 C8 18 2 8 6 0z" fill="#FFD86E"/>
+                <path d="M6 4 C8 8 6 12 6 14 C6 12 4 8 6 4z" fill="#FF6B6B"/>
+              </g>
+              <g class="flame" id="f3" transform="translate(184,106)">
+                <path d="M6 0 C10 8 4 18 6 20 C8 18 2 8 6 0z" fill="#FFD86E"/>
+                <path d="M6 4 C8 8 6 12 6 14 C6 12 4 8 6 4z" fill="#FF6B6B"/>
+              </g>
+            </g>
+
+            <!-- Text on cake: age -->
+            <text x="180" y="200" text-anchor="middle" font-size="22" font-family="Poppins, Arial" font-weight="700" fill="#8c2b40">24</text>
+          </svg>
+        </div>
+        <div class="controls">
+          <button id="lightBtn">Thắp nến</button>
+          <button id="musicBtn" class="secondary">Bật nhạc</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <p style="font-size:18px;margin:0;color:#6a333f">Cô Nguyễn xinh đẹp và thân thương,</p>
+        <p class="note">Chúc cô một tuổi mới tràn đầy hạnh phúc, thành công và thật nhiều tiếng cười.</p>
+        <p style="margin-top:12px;font-weight:700;color:#8c2b40">Thân yêu, tập thể lớp</p>
+      </div>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas class="confetti" id="confettiCanvas"></canvas>
+  </div>
+
+  <script>
+    // Simple confetti
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H, pieces = [];
+    function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+    window.addEventListener('resize',resize);resize();
+    function random(min,max){return Math.random()*(max-min)+min}
+    function initConfetti(){pieces = []; for(let i=0;i<120;i++){pieces.push({x:random(0,W),y:random(-H,0),w:random(6,10),h:random(8,14),r:random(0,360),vx:random(-0.6,0.6),vy:random(1,3),color:['#FF7AA2','#FFD56A','#A0E7E5','#FFB3D6'][i%4]})}}
+    function drawConfetti(){ctx.clearRect(0,0,W,H);for(const p of pieces){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r*Math.PI/180);ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();p.x+=p.vx;p.y+=p.vy;p.r+=1;if(p.y>H+20){p.y=-10;p.x=random(0,W)}}requestAnimationFrame(drawConfetti)}
+    initConfetti();drawConfetti();
+
+    // Candle flame toggle
+    const lightBtn = document.getElementById('lightBtn');
+    const flames = document.getElementById('flames');
+    let lit = true; // start lit
+    function setFlames(visible){flames.style.opacity = visible?1:0}
+    setFlames(false);
+    lightBtn.addEventListener('click',()=>{lit=!lit;setFlames(lit);lightBtn.textContent=lit? 'Tắt nến':'Thắp nến'});
+
+    // Play simple melody using WebAudio
+    const musicBtn = document.getElementById('musicBtn');
+    let playing=false;let ctxAudio=null;let seq=null;
+    function playMelody(){ if(!ctxAudio){ctxAudio=new (window.AudioContext||window.webkitAudioContext)()} const notes=[523.25,659.25,783.99,523.25,783.99,659.25,587.33]; let t=0; for(let i=0;i<notes.length;i++){const o=ctxAudio.createOscillator();const g=ctxAudio.createGain();o.type='sine';o.frequency.value=notes[i];o.connect(g);g.connect(ctxAudio.destination);g.gain.value=0; o.start(ctxAudio.currentTime+t); g.gain.linearRampToValueAtTime(0.12, ctxAudio.currentTime+t+0.01); g.gain.linearRampToValueAtTime(0.0, ctxAudio.currentTime+t+0.28); o.stop(ctxAudio.currentTime+t+0.3); t+=0.33 } }
+    musicBtn.addEventListener('click',()=>{if(!playing){playMelody();musicBtn.textContent='Nhạc đang chạy...';playing=true;setTimeout(()=>{playing=false;musicBtn.textContent='Bật nhạc'},1200)}else{ /* no stop for now */ }});
+
+    // Accessibility: allow Enter to toggle buttons
+    lightBtn.addEventListener('keyup',e=>{if(e.key==='Enter') lightBtn.click()});
+    musicBtn.addEventListener('keyup',e=>{if(e.key==='Enter') musicBtn.click()});
+  </script>
+</body>
+</html>
